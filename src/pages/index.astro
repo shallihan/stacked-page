@@ -3,14 +3,257 @@
 ---
 
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap"
+      rel="stylesheet"
+    />
+    <title>Stacked Scroll Demo</title>
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-content">
+        <div class="logo">Small Trans Library</div>
+        <ul class="nav-links">
+          <li><a href="#">About</a></li>
+          <li><a href="#">Using the library</a></li>
+          <li><a href="#">Resources</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <section class="section" data-bg="#ff6b6b">
+      <div></div>
+    </section>
+
+    <section class="section divided" data-bg="#4ecdc4">
+      <div></div>
+      <div class="content dark">
+        <p>
+          The Small Trans Library is a small lending library of trans-authored
+          books for trans people, with branches in Dublin and Glasgow. <br /><br
+          />As well as sharing our catalogue of 400+ LGBT books, we also
+          regularly host reading groups, writing workshops and community events
+          for trans people in Ireland and Scotland.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" data-bg="#45b7d1">
+      <div class="content">
+        <h1>How to use the library</h1>
+        <p>
+          Using the library is <strong>simple and free</strong>. Start by
+          browsing your local catalogue below to find a book you'd like to
+          borrow. If you're not sure what you're looking for, <i
+            >we're always happy to offer recommendations</i
+          > — just get in touch.
+          <br /><br />
+          Once you've chosen your book(s), reach out to your local branch by email
+          or via the contact form below to make your request. If a book is currently
+          on loan,
+          <i>we can place a hold for you</i>. Please note that rare or fragile
+          items are available to read <i>on-site only</i>.
+          <br /><br />
+          Books can be posted <strong>anywhere in Ireland or the UK</strong>, or
+          collected in person at one of our events or by meeting a librarian in <strong
+            >Dublin or Glasgow</strong
+          >.
+          <br /><br />
+          Returns are <strong>flexible</strong> and there are <strong
+            >no late fees</strong
+          >. You're welcome to keep a book for as long as you need, unless
+          another reader requests it. When you're finished, simply contact us
+          and we'll arrange a return option that works for you. If you're
+          returning a book by post, we're happy to cover the cost — <i
+            >the library is always free to use.</i
+          >
+        </p>
+      </div>
+    </section>
+  </body>
+
+  <section class="section divided" data-bg="#f9ca24">
+    <div class="content dark">
+      <h1>In Need of Mutual Aid?</h1>
+      <p>
+        Started in response to the current crisis, the Small Trans Library
+        Dublin maintain a mutual aid fund for trans people who are out of work
+        or struggling. 
+      </p>
+    </div>
+    <div></div>
+  </section>
+
+  <section class="section" data-bg="#6c5ce7">
+    <div></div>
+  </section>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family:
+        "Schibsted Grotesk",
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Roboto,
+        Oxygen,
+        Ubuntu,
+        Cantarell,
+        "Open Sans",
+        "Helvetica Neue",
+        sans-serif;
+      font-optical-sizing: auto;
+      font-weight: 400;
+      font-style: normal;
+      overflow-x: hidden;
+    }
+
+    body::after {
+      content: "";
+      display: block;
+      height: 600vh;
+    }
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+    }
+
+    .nav-content {
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 30% 70%;
+      padding: 2rem;
+    }
+
+    .logo {
+      font-size: 5rem;
+      line-height: 1;
+      font-weight: 800;
+      color: black;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      list-style: none;
+      gap: 0.25rem;
+    }
+
+    .nav-links a {
+      color: black;
+      text-decoration: none;
+      font-size: 3rem;
+      line-height: 1;
+      font-weight: 900;
+      transition: opacity 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      opacity: 0.7;
+    }
+
+    .section {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: black;
+      font-size: 1.5rem;
+    }
+
+    .section:nth-child(2) {
+      z-index: 1;
+    }
+    .section:nth-child(3) {
+      z-index: 2;
+    }
+    .section:nth-child(4) {
+      z-index: 20;
+    }
+    .section:nth-child(5) {
+      z-index: 30;
+    }
+    .section:nth-child(6) {
+      z-index: 35;
+    }
+
+    .divided {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .content {
+      padding: 2rem;
+      height: 100%;
+      width: 100%;
+    }
+
+    .content.dark {
+      background-color: black;
+      color: white;
+    }
+
+    .content h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+
+    .content p {
+      font-size: 2rem;
+      font-weight: 600;
+    }
+  </style>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const sections = document.querySelectorAll(
+        ".section"
+      ) as NodeListOf<HTMLElement>;
+      const navbar = document.querySelector(".navbar") as HTMLElement;
+
+      sections.forEach((section) => {
+        const bg = section.getAttribute("data-bg");
+        if (bg) {
+          section.style.backgroundColor = bg;
+        }
+      });
+
+      // Dynamic navbar z-index based on scroll
+      window.addEventListener("scroll", () => {
+        const scrollPosition = window.scrollY;
+        const windowHeight = window.innerHeight;
+        const totalScroll = scrollPosition / windowHeight;
+
+        // Wait until section 5 has had time to appear over section 4, then bring navbar forward
+        if (totalScroll >= 4) {
+          navbar.style.zIndex = "50";
+        } else {
+          navbar.style.zIndex = "10";
+        }
+      });
+    });
+  </script>
 </html>
